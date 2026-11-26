@@ -1,8 +1,8 @@
 {
   "repo_url": "https://github.com/rebelancap/Chiv2-Splitscreen",
   "name": "Splitscreen",
-  "version": "0.5.0",
-  "description": "Local splitscreen for 2 to 4 players on one PC.\nEach player gets their own view, HUD, scoreboard and loadout menu.\n\nUsage: Play Offline, turn the Splitscreen skull gold, then type ssplayers=3 (2 to 4) in the Options box.\nAdd sskbm=1 to put player 1 on keyboard and mouse.\n\nGuide, bug reports and feature requests:\nhttps://github.com/rebelancap/Chiv2-Splitscreen",
+  "version": "0.6.0",
+  "description": "Local splitscreen for 2 to 4 players on one PC.\n\nUsage: Play Offline, then click Splitscreen in the mod list. A gold highlight means it is enabled.\nTo change the player count, click Edit options, type ssplayers=3 (2 to 4) on its own line, then click Save preset. Saving is needed even for the Temporary preset.\nP1 can also change ssplayers in their options. Splitscreen keeps these settings for future sessions.\n\nGuide, bug reports and feature requests:\nhttps://github.com/rebelancap/Chiv2-Splitscreen",
   "authors": [
     "rebelancap",
     "Nihi"

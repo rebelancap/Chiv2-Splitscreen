@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.6.0
+
+- Bots on player 1's options page: number of bots (0 to 64) changed during the match, enhanced playerbots, all bots against the splitscreen players (`VS US`) or even teams, and the game mode of the next map
+- L3 switch on player 1's options page: throw and follow (default) or the game's own Alternate Attack, for all players (`ssl3=0`)
+- Options page in every player's loadout menu (View, or O on keyboard): look speed, inverted look, field of view and rumble per player
+- Player 1's options page also sets the player count, the screen split, gamepad or keyboard and mouse, and can end the match (hold A)
+- Side-by-side split for 2 players, switchable during a match (`sssplit=1`)
+- Per-player look speed can also be typed (`sslook=100,150`)
+- Fixed: Random (Y) in the loadout menu did nothing
+- Fixed: an unnamed second health bar flashing when aiming away from a player
+- Fixed: turning keyboard and mouse mode off left player 1 without rumble
+- Fixed: the scoreboard header was oversized in a half-width view
+- Known: gamepad aim assist does not work properly in splitscreen (it is measured from the centre of the whole screen)
+
 ## 0.5.0
 
 First public release.

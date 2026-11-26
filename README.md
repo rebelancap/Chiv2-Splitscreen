@@ -11,8 +11,11 @@ A Blueprint mod for the [Unchained](https://github.com/Chiv2-Community/Unchained
 - 2, 3 or 4 local players in offline matches, with bots if you want them
 - Each player has their own HUD, crosshair, scoreboard, loadout menu and first/third-person view
 - Full gamepad controls and rumble for every player
+- An options page in each player's loadout menu: look speed, inverted look, field of view and rumble per player
+- Top/bottom or side-by-side screen split for 2 players
+- Bots from the options page: change the number during a match, put all bots on the other team, pick the next game mode
 - Optional keyboard and mouse for player 1
-- Player count and input mode are remembered between sessions
+- Every setting is remembered between sessions
 
 ## Requirements
 
@@ -30,29 +33,54 @@ A Blueprint mod for the [Unchained](https://github.com/Chiv2-Community/Unchained
 
 1. Start Chivalry 2 through the Unchained Launcher and choose **Launch Unchained**.
 2. In the main menu, open **Play Offline** and pick the map, game mode and bots.
-3. Click the skull next to **Splitscreen** in the mod list. It changes from blue to a **gold skull with crossed weapons**, which means the mod is on.
-4. Press **Play Offline**. The extra players join when the match loads.
+3. Click **Splitscreen** in the mod list. A **gold highlight** means the mod is on.
+4. Start the match. The extra players join when it loads.
 
-The mod starts with 2 players on gamepads.
+The mod starts with 2 players on gamepads. To change that, use the options page in the game (see [Options page](#options-page)) or type an option before you start (see [Typed options](#typed-options)).
 
-## Options
+## Options page
 
-Type options into the **Options** box on the Play Offline screen, after everything else is set (changing the map, mode, bots or mods rewrites the box). Separate options with `?`.
+Every player has an options page. Open your loadout menu with START, then press **View** (the button with two squares) for **OPTIONS**.
+
+| Row | Who | What it does |
+|---|---|---|
+| Look speed | every player | Gamepad look speed, 25 to 300 % |
+| Invert look (Y) | every player | Inverts looking up and down |
+| Field of view | every player | `GAME` (the game's own setting) or 80 to 120. The game caps third person at 100 |
+| Rumble | every player | Gamepad rumble on or off |
+| Players | player 1 | 2, 3 or 4 players, from the next match |
+| Split | player 1 | Top/bottom or side by side. Changes at once; 2 players only |
+| Player 1 | player 1 | `GAMEPAD` or `KBM` (keyboard and mouse), from the next match |
+| L3 | player 1 | `THROW + FOLLOW` (the mod's left stick click, see [Controls](#controls)) or `ALT ATTACK` (the game's own: hold L3 while attacking). For all players |
+| Bots | player 1 | `AUTO` (the number set in the Unchained menu) or 0 to 64. Changes during the match; hold left or right to scroll fast |
+| Enhanced playerbots | player 1 | Bots with player-style outfits and voices |
+| Bot team | player 1 | `MIXED` (even teams) or `VS US` (all bots against the splitscreen players). Team modes only |
+| Next mode | player 1 | Game mode of the next map: `SAME`, TO, TDM, FFA, LTS, ARENA or BRAWL |
+| Next match | player 1 | Hold A to end the match and load the next map |
+
+D-pad or left stick up and down picks a row, left and right changes it, B or View goes back. Changes are saved as you make them.
+
+## Typed options
+
+You can also set the main options before a match. On the Play Offline screen click **Edit options**, type one option per line, then click **Save preset**. Saving is needed even for the **Temporary** preset.
 
 | Option | What it does |
 |---|---|
 | `ssplayers=3` | Number of players, 2 to 4 |
 | `sskbm=1` | Player 1 uses keyboard and mouse, and gamepads start at player 2. `sskbm=0` turns it off |
+| `sssplit=1` | Side-by-side split for 2 players. `sssplit=0` is top/bottom |
+| `ssl3=0` | L3 is the game's own Alternate Attack for all players. `ssl3=1` is throw and follow |
 
-Examples:
+Example:
 
 ```
-ssplayers=3
-ssplayers=4?sskbm=1
-ssplayers=4?sskbm=0?NumBots=12
+ssplayers=4
+sskbm=1
 ```
 
-`ssplayers` and `sskbm` are remembered. Type them again only when you want to change them.
+Splitscreen remembers its options, whatever the preset is called. An option stays in effect until you change it, here or on the options page.
+
+On older Unchained-Mods versions with a single **Options** box, type the options there, separated by `?` (`ssplayers=4?sskbm=1`).
 
 ## Controls
 
@@ -63,7 +91,7 @@ Every player uses the normal Chivalry 2 gamepad controls. The mod changes the le
 | L3 (tap) | Throw your weapon. LB + RB still throws too |
 | L3 (hold after a throw) | The camera follows the thrown weapon until you let go |
 
-These replace Alternate Attack (hold) on L3.
+These replace Alternate Attack (hold L3 while attacking). Player 1 can switch L3 back to Alternate Attack for everyone on the options page.
 
 START opens your own loadout menu in your part of the screen.
 
@@ -73,7 +101,9 @@ In the loadout menu:
 |---|---|
 | D-pad or left stick | Move the selection (moving onto an item picks it) |
 | LB / RB | Previous / next class |
+| Y | Random class and weapons |
 | RT | Switch team (team modes only) |
+| View | Open the options page |
 | B | Close the menu. For player 1 this also opens the pause menu |
 | START | Close the menu |
 
@@ -87,14 +117,18 @@ In the loadout menu:
 | W A S D or arrow keys | Move the selection (moving onto an item picks it) |
 | Comma `,` / Period `.` | Previous / next class |
 | Slash `/` | Switch team (team modes only) |
+| O | Open or close the options page (W / S pick a row, A / D change it, hold Enter for Next match) |
 | Enter | Close the menu |
 | Escape | Close the menu and open the pause menu |
 
 ## Known limitations
 
 - Offline play only, and at most 4 players (an engine limit).
+- Changing the bot team, lowering the bot count, or a player changing team with `MIXED` bots replaces all bots at once.
+- With `VS US`, the game's team auto-balance is off for that match.
 - A dead player gets a free camera until they respawn. They cannot follow another player.
-- Look speed and aim assist for players 2 to 4 follow whichever device was used last.
+- Gamepad aim assist does not work properly in splitscreen. The game measures it from the centre of the whole screen, not from each player's view.
+- With side-by-side split on an ultrawide screen, the loadout menu fills only part of each view.
 - Rumble needs gamepads that pass XInput vibration.
 
 In keyboard and mouse mode:
@@ -107,9 +141,10 @@ In keyboard and mouse mode:
 
 ## Troubleshooting
 
-- **Only one player appears.** Check that the Splitscreen skull is gold, and that the gamepads are connected before the match loads.
-- **The wrong number of players appears.** The mod remembers the last `ssplayers` value. Type the one you want.
-- **A gamepad controls the wrong player.** With `sskbm=1` the first gamepad belongs to player 2. Type `sskbm=0` to go back.
+- **Only one player appears.** Check that Splitscreen has its gold highlight in the mod list, and that the gamepads are connected before the match loads.
+- **The wrong number of players appears.** The mod remembers the last player count. Change it on player 1's options page, or type `ssplayers=` with the number you want.
+- **A typed option did nothing.** Click **Save preset** after typing it, also for the Temporary preset.
+- **A gamepad controls the wrong player.** In keyboard and mouse mode the first gamepad belongs to player 2. Set **Player 1** back to `GAMEPAD` on the options page, or type `sskbm=0`.
 - **The mod does not load after a manual install.** The pak must be in `TBL\Content\Paks\` itself, and the game must be started through the Unchained Launcher.
 
 ## Bug reports and feature requests
