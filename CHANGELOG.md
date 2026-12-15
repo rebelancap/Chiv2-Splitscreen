@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.6.5
+
+FEATURES
+- Added more player options: Health, Stamina, Health Regen
+- Added more Match options: KILLS TO WIN, ROUNDS TO WIN (free-for-all last one standing), MATCH TIME, RESPAWN TIME, GAME SPEED, GRAVITY, FRIENDLY FIRE, EVERYONE HEALTH
+- Added Match Weapon Options: FORCED CLASS, FORCED SUBCLASS, fists only, RANGED WEAPONS, THROWING, SPECIAL ITEMS, INFINITE AMMO
+- Added more NEXT MATCH options for convenience
+- Added option to instantly change class at very beginning of match (free suicide)
+
+FIXES
+- Fixed: TDM clock
+- Fixed: more reliable L3 THROW, move FOLLOW Thrown Weapon to game's original L3 + X
+- Fixed: with a LOOK SPEED other than 100 %, gamepad look speed could grow over time
+- Fixed: more reliable kill counter between splitscreen players in FFA
+
 ## 0.6.0
 
 - Bots on player 1's options page: number of bots (0 to 64) changed during the match, enhanced playerbots, all bots against the splitscreen players (`VS US`) or even teams, and the game mode of the next map
